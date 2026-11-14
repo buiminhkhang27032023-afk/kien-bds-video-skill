@@ -1,0 +1,13 @@
+STYLE DỰNG VIDEO BĐS - kênh TikTok @meriu.me4real (Mê Riu, Đà Nẵng). Học 11/11/2026 từ v1-v6 cùng thư mục (top view).
+(Anh Minh 11/11: LẤY HẾT kỹ thuật Mê Riu cho video BĐS; chỉnh màu và kiểu sub (từng chữ hay nguyên cụm từ khoá vàng) TÙY TỪNG VIDEO mà chọn cho hợp. Vẫn: nhạc không bản quyền, SFX Myinstants, số liệu thật, che SĐT.)
+
+CẤU TRÚC: Hook 0-3s -> Vị trí vĩ mô (bản đồ 3D/flycam, khoảng cách tới landmark) -> Vị trí vi mô (lô/toà: diện tích, mặt tiền, số tầng/phòng) -> Lợi nhuận/tiềm năng (giá thuê, hạ tầng tương lai) -> CTA (nói thẳng camera, mời gọi/comment, hiện liên hệ).
+HOOK: không chào hỏi; 1 trong: VFX 3D bật ra từ vật thật (ding), con số khủng chữ to (800m², 17,3 triệu khách), câu hỏi khiêu khích, crash zoom.
+NGƯỜI DẪN: chủ yếu host đi bộ gimbal (camera lùi), VO cho đoạn flycam/bản đồ. Có bản không người: chỉ chữ + flycam + bản đồ.
+NHỊP: mỗi shot ~1,5-2s; speed ramp nhiều (đi bộ/flycam nhanh-chậm); chuyển cảnh whip pan, crash zoom, match cut theo cử chỉ.
+CHỮ: sans rất đậm (kiểu Montserrat Black), trắng + từ khoá vàng, đổ bóng đậm, pop theo cụm; chữ chính giữa màn đóng vai sub. Chữ thông số gắn lên toà nhà ("10 tầng, 50 phòng").
+BẢN ĐỒ: vệ tinh 3D bay camera (Google Earth Studio), ghim thả, đường nét đứt phát sáng có đầu sáng, nhãn khoảng cách/thời gian; top-down tô lô đất. Xem thêm map_ref_1111/MAP_STYLE.txt.
+VFX: polygon vàng phát sáng / khung nét đứt vàng track trên cảnh flycam viền lô đất; đường sáng chạy theo đường viền toà nhà; PiP cảnh mặt đường trên cảnh top-down; ảnh bài báo cuộn lên làm bằng chứng hạ tầng; render 3D/AI cho dự án tương lai.
+ÂM THANH: nhạc điện tử/corporate trap sôi động, cắt theo beat; SFX dày: whoosh mỗi chuyển, pop mỗi chữ, ding cho giá/số.
+KẾT: CTA nhìn camera, cười/vẫy, hiện SĐT (với anh Minh: che số nếu là số thật của người khác).
+CÁCH LÀM TRÊN BOX: speed ramp ffmpeg setpts; track polygon OpenCV optical flow + glow; bản đồ Blender headless hoặc Python crop-zoom tile vệ tinh; PiP ffmpeg overlay; bài báo Playwright screenshot + cuộn overlay; beat librosa; SFX adelay+amix.

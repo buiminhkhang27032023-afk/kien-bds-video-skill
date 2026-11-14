@@ -1,0 +1,200 @@
+STYLE VẼ MAP / LINE / ANIMATION — kênh TikTok @nqs.kinhte (NQS Kinh tế)
+Học 13/11/2026 từ 14 video (v01–v14, xem list.txt). Kênh tin tức/kinh tế, nhiều tập BĐS–hạ tầng có map animation dày.
+Độ phân giải mẫu: 1080×1920, ~30 fps, HEVC. Thời gian dưới đây là Asia/Bangkok (UTC+7).
+
+================================================================
+1. TỔNG QUAN / NGÔN NGỮ HÌNH ẢNH
+================================================================
+- Đây là phong cách "bản đồ kể chuyện" (documentary motion-graphics), không phải hook giật như Mê Riu.
+- Mỗi tuyến giao thông / vùng / tiện ích được gán MỘT MÀU neon riêng, giữ màu đó từ line → chữ trên đường → viên thuốc (pill) nhãn.
+- Nhịp: nói tới đâu thì vẽ tới đó, từng lớp nối tiếp (0,4–1,5 s/lớp), camera thường trượt theo line vừa vẽ.
+- Hai "giọng" map dùng song song:
+  A) Vệ tinh Esri/Google làm tối, desaturate (mean lum ~50–80). Dùng khi cần nhận ra địa hình, sông, công trường.
+  B) Nền vector tối kiểu Carto Dark / Dark Matter (đường phố xám trên nền gần đen, mean lum ~30). Dùng cho dự án cao cấp (v07 The Westique, v08 Noble Palace) — "dark luxury".
+  Video cũ (v14, 2023) để nguyên credit "Tiles © Esri" hoặc "© OpenStreetMap contributors © CARTO" — công cụ lộ rõ.
+- Toàn video 9:16. Chừa mép an toàn TikTok: tránh ghim/chữ trong ~120 px trên và ~200 px dưới. Chữ lớn đặt giữa-trên hoặc giữa khung.
+
+================================================================
+2. CÁCH VÀO MAP (RẤT ĐẶC TRƯNG)
+================================================================
+Chuỗi chuẩn (v01 0–8 s, v08 0–8 s, v14 0–4 s):
+  0,0–1,5 s  Toàn cảnh vệ tinh châu Á / Đông Dương, hơi cong như quả địa cầu (Google Earth Studio hoặc GEO layer 3D). Viền trắng quốc gia (Việt Nam) vẽ stroke reveal.
+  1,5–2,5 s  Zoom vào vùng (Hà Nội / Nam Sài Gòn…). Chữ tên tỉnh/thành scale/bay vào (HÀ NỘI), đôi khi lệch RGB (chromatic aberration).
+  2,5–3,5 s  Smash zoom + radial/motion blur (~0,4–0,8 s) đâm xuống khu đất. Đây là "dấu ấn" vào map.
+  3,5 s trở đi  Đứng (hoặc Ken Burns chậm) trên map 2D gần-nadir, bắt đầu vẽ line / tô vùng / thả pin.
+- Không iris từ lô đất (khác video B của mình). Không xoay nghiêng 3D kéo dài kiểu Earth Studio fly-through (trừ đoạn mở đầu).
+- Có đoạn sau khi đã ở map 2D, nền vệ tinh bị "tắt đèn" dần thành Carto Dark (v08 4,5–6,0 s) — desaturate + hạ creative, viền hành chính chuyển sang phát sáng.
+
+Công thức Python/ffmpeg:
+  - Tải mosaic Esri World Imagery (z12–z17) đủ rộng, crop Ken Burns (center + meters-per-pixel, ease exponential).
+  - Viền quốc gia/tỉnh: polyline GeoJSON, stroke reveal theo chiều dài.
+  - Smash zoom: nội suy log(mpp) + zoom-blur (cộng nhiều bản scale 1,00–1,08, 6–10 lớp) trong 12–20 frame.
+  - Chuyển dark-luxury: nhân brightness 0,40–0,55, saturation 0,30–0,45, contrast 1,10–1,20, crush đen, vignette.
+
+================================================================
+3. NỀN BẢN ĐỒ — THÔNG SỐ
+================================================================
+- Nguồn: Esri World Imagery (v14, phần lớn video 2026) và Carto Dark + OSM (v14 đoạn sau, v07, v08).
+- Grade vệ tinh "kể chuyện": mean RGB khoảng (60, 55, 35) tới (80, 85, 70); hơi lệch olive/nâu, không xanh tươi.
+- Grade dark luxury: mean ~ (32, 31, 29), đường phố còn nhận được, sông hơi sáng hơn nền.
+- Ẩn nhãn đường của nền (gỡ label layer hoặc dùng imagery thuần). Tự vẽ chữ của mình lên trên.
+- Vignette nhẹ. Không LUT flashy.
+
+================================================================
+4. LINE (ĐƯỜNG / TUYẾN)
+================================================================
+Màu (ước lượng hex từ frame 1080, lấy lõi bão hòa):
+  Đỏ cao tốc / tuyến nhấn     #F01010  /  #E80808
+  Vàng / vàng chanh           #F8F810  /  #F8E838
+  Cam / amber                 #F89820  /  #F8A828
+  Vàng gold luxury            #F8F848  /  #F8C858
+  Xanh lá / lime              #28F010  /  #48F808  /  #B8F848
+  Cyan / ngọc                 #08D8D8  /  #20F0E8  /  #58F8E8
+  Tím                         #9850F0
+  Magenta / hồng vành đai     #DC148C  /  #F040B0
+  Trắng (viền hành chính, tuyến chính khi nền tối)  #FFFFFF
+  Nét đứt trắng (cao tốc quy hoạch, v07 72–74 s)
+
+Độ dày trên 1080:
+  Tuyến chính (Vành đai, quốc lộ nhấn): lõi 10–16 px, halo/glow thêm 8–16 px.
+  Tuyến phụ / metro: lõi 6–10 px.
+  Viền ô đất: ~6 px (vàng gold).
+  Viền hành chính: 6–10 px + outer glow trắng 10–18 px (đặc trưng Carto).
+  Vòng vành đai lồng nhau: ~8 px, mỗi vòng một màu, có legend trái.
+
+Kiểu:
+  - Hầu hết nét LIỀN, glow ngoài (vẽ nét dày trắng/màu tối hơn, Gaussian blur, cộng lớp).
+  - Nét đứt trắng/vàng khi là quy hoạch hoặc vòng bán kính (dash ~20–28 px, gap ~12–16 px).
+  - Không dùng "chấm chạy" / comet dài như Mê Riu; khi đang vẽ, đầu nét chỉ sáng hơn một chút (đầu vẽ, không hạt chạy suốt).
+  - Mũi tên: ít khi ở cuối tuyến đường; hay dùng ở sơ đồ trục (v06) hoặc mũi tên hướng ra ngoài khung.
+  - Vẽ dần (stroke reveal) 0,5–1,5 s/tuyến, lần lượt, camera có thể pan theo. Easing smooth (ease-in-out).
+  - Text-on-path: TÊN ĐƯỜNG viết dọc theo line, cùng màu line, chữ sans đậm all-caps, có viền/tối để đọc (vd "VÀNH ĐAI 3", "QUỐC LỘ 13", "VÕ CHÍ CÔNG"). Đây là kỹ thuật nhận diện NQS, nên học.
+
+Công thức Python:
+  - polyline OSM/OSRM → tích lũy chiều dài, vẽ fraction f(t).
+  - Glow: ImageFilter.GaussianBlur nét dày hơn, alpha 0,6–0,9, composite dưới lõi.
+  - Text-on-path: đặt từng glyph theo tiếp tuyến, hoặc (đủ dùng) một nhãn xoay theo đoạn giữa line.
+  - Dash: vẽ từng đoạn on/off như render_map.py hiện có.
+
+================================================================
+5. TÔ VÙNG / HIGHLIGHT
+================================================================
+- Choropleth bán trong suốt, màu phẳng: cam #A05808 (v09, cover ngoài vòng), đỏ/teal/vàng theo quận, nâu ấm cho tỉnh (v01 Tây Ninh), xanh olive cho ranh Hà Nội (v08).
+- Opacity tô thường 25–45%. Viền cùng màu hoặc trắng, 3–6 px.
+- Ô đất dự án: viền vàng gold 6 px, fill vàng rất nhẹ hoặc để trống + pin (v06 The Collection 688).
+- Sông/hồ: có lúc phủ tím/xanh (v02 sông Áp Lục).
+- Xuất hiện: fade 0,4–0,8 s sau khi line/viền đã có, hoặc nở theo viền (reveal chu vi rồi fill).
+- Không đùn 3D extrude (trừ khi dùng ảnh phối cảnh/master plan có sẵn của CĐT).
+
+================================================================
+6. GHIM / ICON / THẺ
+================================================================
+- Pin logo cao cấp: hình tròn hoặc vuông bo, viền vàng/đồng, bóng đổ, mũi giọt nước (teardrop) chỉ xuống lô. Ví dụ Noble Palace (v08, vòng kem + vành gold), The Collection 688 (v06, ô đồng 988838 + chữ serif kem). Pop scale 0 → 1,15 → 1 (nảy nhẹ, ~0,35 s).
+- Pin đơn giản: giọt nước trắng hoặc màu line, nhãn all-caps ngay trên/dưới ("SIÊU THỊ", "TÂY NINH").
+- Icon giao thông phẳng 2D cùng màu line: tàu điện, ga, máy bay; có lúc vòng ripple đồng tâm tại ga (v11 Ga Phú Hữu).
+- Icon nhà máy/KCN nhỏ cyan rải theo map (v06).
+- Ảnh evidence: PiP bo góc, viền mỏng trắng hoặc đúng màu line, bóng mềm, caption nhỏ "*Nguồn: INTERNET". Có khi là ảnh Street View (v06). Trượt/fade vào, không xoay mạnh.
+- Bài báo: screenshot typography đè lên map (v14, v09, v13).
+
+================================================================
+7. NHÃN / TYPOGRAPHY
+================================================================
+- Font: sans rất đậm, hơi condensed, all-caps (gần Inter/Montserrat/Be Vietnam ExtraBold). Tiêu đề lớn có thể hơi display.
+- Viên thuốc (pill): hình chữ nhật bo góc (radius ~8–12 px ở 1080), NỀN = màu line, CHỮ TRẮNG đậm. Đặt sát line, đôi khi có mũi chỉ. Pop khi line vẽ xong (~0,3–0,4 s).
+- Biến thể: pill trắng, chữ đen, dùng cho địa danh trung tính ("HÀ NỘI", "THỦ THIÊM", "VĐ 3").
+- Thẻ tối/vàng: nền than, chữ gold (thống kê, "TỶ LỆ…", tên đường phụ).
+- Chữ khóa khổ lớn đè lên map: "15 PHÚT" đỏ #F82828 (v10, hơi nghiêng, có viền/shadow), "HÀ NỘI" trắng scale-in, số liệu "2000 người/km²".
+- Leader line mảnh trắng/màu từ điểm tới nhãn (v05 "KUALA LUMPUR" + chấm trắng).
+- Không chắn mặt host. Host thường nền đen studio, sub trắng dưới (hạ 1/3).
+
+================================================================
+8. VÒNG BÁN KÍNH / RADAR
+================================================================
+- Vòng nét liền hoặc đứt, màu gold/cyan, có thể fill bán trong suốt (v06 vòng ~300 m, fill teal ~30% + nhãn "300 MÉT").
+- Vành đai lồng nhau (v14): nhiều vòng màu khác nhau + legend trái, vẽ từ trong ra ngoài trong ~1–1,5 s sau khi viền thành phố xuất hiện.
+- Radar luxury (v07 ~195 s): vòng đồng tâm + vạch tick, chong chóng vàng quét 1 vòng, logo dự án ở tâm, nền map tối + motion blur. Dùng như "scan" vị trí.
+
+================================================================
+9. CAMERA, NHỊP, CHUYỂN CẢNH
+================================================================
+- Trong một shot map: Ken Burns chậm (push in / pull out / pan theo line), xoay rất ít hoặc 0°.
+- Smash zoom + radial blur khi đổi tỉ lệ lớn (từ tỉnh xuống lô).
+- Light leak / flash cam: vụt trắng rồi cam/vàng (~0,3–0,5 s) cắt sang host hoặc ảnh công trình (v07 75,0–75,5 s). Đây là transition ký hiệu của kênh, đặc biệt các tập BĐS cao cấp.
+- Whip/diagonal không dày như Mê Riu.
+- Shot map thường 6–15 s, đủ để vẽ 3–5 lớp thông tin.
+- Cắt thẳng vào/ra cũng dùng (không bắt buộc phải có leak).
+
+================================================================
+10. ÂM THANH
+================================================================
+- Có nhạc nền corporate/editorial nhẹ-vừa (không phải trap/hook như Mê Riu). Đoạn 30 s đầu v01/v07 mean ~−25 đến −27 dB, peak ~−9 dB; v14 (cũ) to hơn.
+- Voice-over nữ dẫn suốt, map neo theo lời.
+- SFX vừa phải, không dày: whoosh lúc smash zoom / light leak, pop/ting lúc pill và pin xuất hiện. Không phải mỗi chữ một pop.
+- Với video của anh Minh: KHÔNG nhạc nếu anh yêu cầu (như loạt Gamuda); chỉ SFX nhẹ, nhạc không bản quyền khi có nhạc. Che SĐT. Không bịa số liệu.
+
+================================================================
+11. CÔNG CỤ GỐC (suy luận)
+================================================================
+- After Effects + GEOlayers (hoặc tương đương) là khả năng cao: stroke reveal, text-on-path, pill, light leak, chromatic aberration, 3D globe đầu clip.
+- Nền: Esri World Imagery tiles; Carto Dark / OSM; một số mở đầu giống Google Earth Studio.
+- Ảnh phối cảnh / master plan do CĐT cung cấp, mang vào AE (v10 The Global City, v04 Gangnam).
+- Không phải vẽ tay trên flycam (khác video flycam của mình): đây là lớp đồ họa trên map tĩnh/Ken Burns, hoặc PiP ảnh. Kỹ thuật track homography trên flycam là phần "của mình", NQS ít dùng.
+
+================================================================
+12. CÔNG THỨC LÀM LẠI BẰNG PYTHON / FFMPEG (pipeline hiện có)
+================================================================
+Nền:    Esri World Imagery (code tile trong work/render_map.py), grade Pillow/CV2.
+Toạ độ: lat/lon → web mercator như Map.p() / wpx().
+Line:   OSM ways (osm_sel.json) + OSRM (osrm_routes.json); stroke reveal theo chiều dài; glow Gaussian.
+Tô:     polygon OSM (hồ, ranh ước lượng), fill RGBA + outline.
+Pin:    vẽ Pillow (hình tròn/vuông + teardrop), scale elastic.
+Pill:   rounded_rectangle màu line, Be Vietnam Pro ExtraBold, chữ trắng.
+Text-on-path: glyph theo tiếp tuyến (Be Vietnam Pro Bold).
+Vòng:   ellipse theo mét (haversine/mercator), dash gold, nhãn "BÁN KÍNH khoảng X m".
+Vào map: mosaic rộng z12–z16 + smash zoom blur; có thể bỏ quả địa cầu 3D nếu không có asset Earth (thay bằng vệ tinh châu Á/khu vực).
+Chuyển: overlay PNG cam-vàng blur (light leak) 8–15 frame, hoặc fade.
+SFX:    whoosh + pop từ kho Myinstants đã dùng (edit_0311/sfx), adelay+amix, không nhạc nếu anh không yêu cầu.
+Xuất:   ffmpeg 1080×1920 30 fps, libx264/hevc, AAC, không luồng phụ.
+
+================================================================
+13. KHÁC GÌ MAP_STYLE.txt (map_ref_1111) VÀ MERIU_STYLE.txt
+================================================================
+So với MAP_STYLE.txt (ref After Effects + GEOlayers, mình đã học 11/11):
+  GIỐNG: vệ tinh 2D nhìn gần thẳng, zoom giữ tâm, pill/thẻ, vòng bán kính, stroke reveal, số liệu đo thật, 9:16, ghim/nhãn giữ cỡ màn hình.
+  KHÁC, NQS làm mạnh hơn và mình nên học thêm:
+    - Bảng màu đa tuyến (mỗi đường một neon), không chỉ cyan + vàng đứt.
+    - Text-on-path cùng màu line.
+    - Viền hành chính trắng phát sáng; hai chế độ nền (imagery tối / Carto Dark luxury).
+    - Cách vào: địa cầu/vùng rộng → viền quốc gia → smash zoom. MAP_STYLE cắt thẳng vào map, zoom-out chậm đều, không smash, không xoay.
+    - Pin logo/thẻ đồng-vàng, không chỉ giọt nước đỏ 3D.
+    - Light leak cam, PiP ảnh/bài báo, radar sweep, typography khổ lớn đè map, tô choropleth.
+    - Line MAP_STYLE: vàng đứt = quy hoạch, cyan liền = tiện ích, không mũi tên, không chấm chạy. NQS: hầu hết liền, glow, màu phân loại theo tuyến.
+
+So với MERIU_STYLE.txt:
+  GIỐNG: smash/crash zoom, đường phát sáng, ghim thả, 9:16, SFX whoosh/pop, có lúc bản đồ 3D mở đầu.
+  KHÁC:
+    - Mê Riu: nhịp 1,5–2 s/shot, speed ramp, whip pan, chữ vàng/trắng pop theo câu, nhạc trap, host đi bộ gimbal, VFX polygon track trên flycam, ding giá.
+    - NQS: shot map dài hơn, nhịp theo lời VO, giáo dục/hạ tầng, host studio đen, light leak cam, map đa màu "kể tuyến", ít giật.
+    - Với anh Minh: lấy kỹ thuật map/line của NQS cho đoạn vị trí–hạ tầng; vẫn có thể giữ nhịp Mê Riu ở hook/host nếu anh muốn, nhưng đừng trộn speed-ramp vào shot map NQS (sẽ mất cảm giác "kể chuyện").
+
+================================================================
+14. ÁP DỤNG CHO GAMUDA CENTRAL PARK (HH2, Yên Sở)
+================================================================
+- Nền Esri, grade dark-luxury vừa phải (vẫn nhận ra hồ và VĐ3).
+- Vào: vệ tinh rộng phía Nam Hà Nội / Yên Sở → smash zoom xuống 3 toà.
+- Ô HH2: viền trắng/vàng + fill vàng nhẹ (đây là ranh ƯỚC LƯỢNG, không phải ranh pháp lý — không ghi "ranh chính thức").
+- Pin đồng-vàng "GAMUDA CENTRAL PARK" tại toà B, sau đó ghim A/B/C.
+- Line vàng-gold: Vành đai 3, text-on-path "VÀNH ĐAI 3", pill "khoảng 514 m" (từ toà A, đo tim cao tốc).
+- Hồ gần toà C: tô cyan + viền, pill "khoảng 150 m từ toà C". Không gắn cứng tên "Hồ Yên Sở" cho hồ tròn nội khu (OSM ghi "Hồ sinh thái Gamuda City", chưa đối soát chính thức; video B từng ghi "Hồ nội khu").
+- Line lime: Tam Trinh, "khoảng 1,4 km · 3 phút".
+- Thẻ (không cần vẽ hết tuyến nếu ra ngoài khung): Pháp Vân ~3,9 km · 6 phút; QL1A ~4,4 km · 6 phút; Bến xe Nước Ngầm ~4,5 km · 6 phút.
+- Có thể thêm vòng đứt gold "BÁN KÍNH khoảng 500 m" (khớp gần khoảng cách VĐ3).
+- Không nhạc trong demo; SFX whoosh/pop nhẹ. Không SĐT, không giá.
+
+================================================================
+15. ĐIỀU CHƯA CHẮC
+================================================================
+- Không khẳng định 100% họ dùng GEOlayers vs Unreal/Earth Studio cho mọi shot (chỉ suy từ typography, credit Esri/Carto, smash zoom, stroke AE-like).
+- Hướng mũi tên ra ngoài khung và một số line quy hoạch trên clip là đồ họa, cần đối soát OSM khi bắt chước cho dự án thật.
+- Tên hồ nội khu Gamuda: xem mục 14.
+- Ranh HH2 đang dùng là ước lượng công trường, rộng hơn 36.488 m² công bố.

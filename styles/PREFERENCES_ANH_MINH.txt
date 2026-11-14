@@ -1,0 +1,65 @@
+QUY TẮC CỐ ĐỊNH CỦA ANH MINH — dựng video BĐS dọc 9:16
+Cập nhật 14/11/2026 (Asia/Bangkok, UTC+7), gom từ các lần góp ý (kể cả Happy Home Phố Hiến v1→v2).
+Đọc cùng MERIU_STYLE.txt, MAP_STYLE.txt, NQS_STYLE.txt, NQS_MAP_STYLE.txt.
+
+1) KHỔ / XUẤT
+- 1080×1920, 30 fps (trừ khi nguồn/yêu cầu khác), H.264 + AAC, SAR 1.
+- Loudness đích −14 tới −16 LUFS, true peak khoảng −1,5 dBTP. Đo lại trên file cuối.
+- Giữ bản cũ (v1, v2…) khi làm bản mới. Không xoá footage gốc, không xoá nội dung khi chưa được đồng ý.
+- Kèm EDIT_REPORT (mô tả ngắn + tóm tắt thoại, việc đã làm, đường dẫn, thời lượng, chỗ chưa chắc), SOURCES.txt (nhạc/SFX/map/số liệu + license), CUT_LIST (mọi điểm cắt đối chiếu transcript), và 3–4 frame mẫu (sub, map còn footage, biểu đồ, hook/CTA).
+
+2) HOOK 0–3 GIÂY
+- Hook mạnh, khớp nội dung thật, không mở bằng câu chào.
+- Kỹ thuật Mê Riu: easing mượt, cắt đúng ranh câu, punch-in / whip / crash zoom vừa phải có easing.
+- SFX vừa: khoảng 40–50 lần/phút là trần, thường dùng ít hơn (~6–10/phút cũng ổn nếu video điềm).
+
+3) CẮT — KHÔNG CẮT GIỮA CÂU
+- Mọi đổi cảnh (cắt footage, graphic in/out, map in/out, punch-in) chỉ sau khi người nói HẾT câu hoặc hết mệnh đề.
+- Dùng word timestamp + khoảng lặng (đo trên audio đã lọc ồn thì pause hiện rõ).
+- Không cắt audio giữa từ / giữa câu.
+- Jump-cut bỏ vấp, lắp, false start: chỉ tại pause, có audio crossfade ngắn (~0,08–0,12 s).
+- Trước khi chốt: lập CUT_LIST, từng mốc cắt phải rơi vào pause sau hết câu.
+
+4) LỌC ỒN
+- Giọng quay xe / gió / flycam: dùng mô hình speech enhancement thật (DeepFilterNet3 là lựa chọn đã so sánh; RNNoise/arnndn dự phòng). Không chỉ afftdn.
+- Sau đó: highpass ~80–100 Hz, EQ nhẹ, de-ess nhẹ, compress nhẹ, loudnorm ở bước mix.
+- So phổ + độ ồn lúc nghỉ (noise floor) trước/sau; chọn bản sạch nhất mà không bị “robot”.
+
+5) PHỤ ĐỀ
+- Phải đẹp, chuyên nghiệp — không hộp nền nặng, không sub nhỏ sát đáy kiểu rẻ.
+- Font đậm, hỗ trợ tiếng Việt: ưu tiên Phudu Black (PhuduBK); phương án Be Vietnam Pro ExtraBold / Montserrat Black.
+- Chữ trắng, bóng/viền tối mềm. Từ khoá (số, tên dự án, tiện ích) màu vàng tươi và hơi to hơn.
+- Tối đa 2 dòng ngắn, khoảng 5–8 từ/cụm, ngắt theo nhịp câu, không vỡ cụm.
+- Pop / scale-in mượt mỗi cụm (~100–120 ms).
+- Vị trí cố định hạ-trung, khoảng 65–72% chiều cao (mặc định y ≈ 1306 trên 1920), tránh vùng UI TikTok (đáy ~200 px, đỉnh ~120 px).
+- Canh đúng timestamp từng từ. Nếu có mặt người dẫn: dò mặt, không đè mặt.
+- Render một still sub để kiểm tra trước khi xuất xong.
+
+6) ĐỒ HỌA / MAP / LINE / BIỂU ĐỒ — NGƯỜI NÓI VẪN HIỆN
+- Khi vẽ map, line, animation, biểu đồ: footage gốc (người nói / cảnh đang quay) PHẢI còn nhìn thấy. Không thay full-screen.
+- Layout thống nhất: panel bo góc phía trên (~50–55%), footage sống ở nửa dưới; hoặc PiP lớn bo góc. Audio chạy liền.
+- Chỉ motion graphic / chart (palette trầm-vàng, có chiều sâu, mỗi thẻ một kiểu). Không stock footage.
+- Map: kiểu NQS (vệ tinh Esri làm tối, smash zoom, ghim vàng, vòng bán kính nét đứt ghi km). Gọn, một tiện ích một lần, không ghép người lên map, không ghim toạ độ bịa.
+- Nếu clip thuần flycam, không thoại: theo job flycam (line track + map + intro/outro), xem code/flycam và NQS_MAP_STYLE.txt.
+
+7) NHẠC & SFX
+- Chỉ nhạc không bản quyền, có license rõ, ghi vào SOURCES.txt.
+- CẤM dùng "Cause I Love You" (file DEFAULT / Suno hoặc bản anh Minh gửi làm nền mặc định — license/chủ quyền không dùng cho video đăng).
+- Nhạc duck 6–8 dB dưới giọng (sidechain). Flycam không thoại: có thể nhạc nổi hơn, vẫn ghi nguồn.
+- SFX vừa phải (whoosh lúc graphic vào, pop/ting lúc số liệu), không át lời.
+
+8) SỐ LIỆU & BẢO MẬT
+- Chỉ số liệu thật: lời chắc trong clip, hoặc nguồn công khai đã đối chiếu. Không bịa giá, diện tích, khoảng cách, dân số, tên đường.
+- Số chưa chắc hoặc chỉ là lời dẫn: ghi “khoảng”, “lời dẫn”, “quy hoạch / sau này”. Không đưa lên thẻ những số đã bị nguồn khác bác (ví dụ 80 m vs mặt cắt 66,5 m; “20.000 khu dân” vs quy hoạch ~9.740).
+- Che / mask số điện thoại, số tài khoản ngân hàng nếu lộ trong khung hoặc thoại (trừ khi chính chủ nhờ hiện và có trong nguồn).
+- CTA không hiện SĐT trừ khi nguồn nói rõ số đó và được anh Minh chốt.
+- Không xoá đoạn gốc / không cắt ý khi chưa được đồng ý; vấp lắp thì được cắt tại pause.
+
+9) FLYCAM LINE TRACK (khi có)
+- Homography ORB/SIFT + RANSAC; homography riêng cho vật xa (parallax).
+- Làm mượt Savitzky–Golay (hoặc lọc H tương đương).
+- Tách mặt nước để line bám mép hồ/sông.
+- Kiểm jitter / trôi (eval + frame QA) trước khi ghép vào bản xuất.
+
+10) INTRO / OUTRO
+- Intro gọn, khớp hook, không logo lạ. Outro = CTA (inbox / liên hệ theo lời), không tự thêm QR/SĐT.

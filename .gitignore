@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-df/
+*.mp4
+*.mov
+*.MOV
+*.wav
+*.aac
+*.mp3
+*.npy
+.env
+.DS_Store
+.idea/
+.vscode/
+# không commit footage, tile vệ tinh, model
+tiles/
+mosaic_*.jpg
+*.rnnn

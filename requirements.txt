@@ -1,0 +1,16 @@
+# Python phụ trợ (ffmpeg phải cài riêng trên hệ thống).
+numpy
+scipy
+Pillow
+opencv-python
+soundfile
+noisereduce
+faster-whisper
+gdown
+
+# DeepFilterNet3: cài trong venv riêng (kéo theo torch).
+#   python3 -m venv .venv-df && .venv-df/bin/pip install deepfilternet
+#   export PATH="$PWD/.venv-df/bin:$PATH"
+# deepfilternet
+
+# Tùy chọn: librosa (phân tích beat), demucs (tách stem nếu cần).

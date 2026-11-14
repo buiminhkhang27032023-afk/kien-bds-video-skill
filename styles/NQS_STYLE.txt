@@ -1,0 +1,307 @@
+NQS / LINE / ANIMATION STYLE
+Học từ kênh TikTok @nqs.kinhte (Người Quan Sát) — 8 video 1080x1920, 29.97/30 fps.
+Dùng cho video BĐS dọc của anh Minh (Python / Pillow / OpenCV / ffmpeg), bổ sung MAP_STYLE.txt.
+Cập nhật: 13/11/2026 (Asia/Bangkok).
+
+================================================================
+0. VIDEO NGUỒN (đã tải)
+================================================================
+v1  7699088381892119816  207s  206.9k  21/10/2026
+    https://www.tiktok.com/@nqs.kinhte/video/7699088381892119816
+    Khu Nam TP.HCM trước mạng lưới kết nối mới: Mizuki Park hưởng lợi ra sao?
+
+v2  7695704441009245441  313s  239.8k  12/10/2026
+    https://www.tiktok.com/@nqs.kinhte/video/7695704441009245441
+    Nhìn Gangnam hóa rồng sau nửa thế kỷ: Tây Hồ Tây đang giải bài toán đô thị ra sao?
+
+v3  7691173652263406866  326s  228.4k  30/09/2026
+    https://www.tiktok.com/@nqs.kinhte/video/7691173652263406866
+    Imperia Sensa Park: Tâm điểm chiến lược mới tại khu Đông TP.HCM.
+
+v4  7690005257748876562  270s  220.9k  27/09/2026
+    https://www.tiktok.com/@nqs.kinhte/video/7690005257748876562
+    Một bất động sản như thế nào mới thực sự sở hữu “tọa độ Metro lý tưởng”?
+
+v5  7649690052347497736  233s  502k    10/06/2026
+    https://www.tiktok.com/@nqs.kinhte/video/7649690052347497736
+    Đường sắt cao tốc Bắc Nam: Bài học quy hoạch đô thị TOD của Shinkansen Nhật Bản.
+
+v6  7571768810731015431  263s  519.1k  12/11/2025
+    https://www.tiktok.com/@nqs.kinhte/video/7571768810731015431
+    Dòng vốn FDI tỷ đô và "bản đồ kinh tế" mới của Hải Phòng.
+
+v7  7639297698478279954  217s  212.3k  13/05/2026
+    https://www.tiktok.com/@nqs.kinhte/video/7639297698478279954
+    Các tuyến đường vành đai tại Hà Nội - phát kiến vĩ đại về giao thông.
+
+v8  7282725953942441234  185s  1.6M    25/09/2023
+    https://www.tiktok.com/@nqs.kinhte/video/7282725953942441234
+    Sơ lược về các con đường vành đai của Hà Nội
+    (phong cách cũ: nền vector CARTO Dark Matter + OSM; các video 2025–2026 chủ yếu dùng ảnh vệ tinh làm tối).
+
+Contact sheet: qa/nqs_contact.jpg
+Demo tái tạo:  demo_map.mp4 (Phố Hiến / Hưng Yên, ~7.5s)
+Script demo:   work/demo_map.py
+
+================================================================
+1. NHẬN DIỆN TỔNG THỂ
+================================================================
+Kênh dựng bản đồ kiểu "video tin tức kinh tế": cắt thẳng vào bản đồ đã làm tối,
+vẽ dần tuyến/vành đai/ranh giới, bung nhãn + pin + thẻ, typography lớn trắng/vàng
+đồng bộ lời thoại, rồi cắt hard sang B-roll hoặc người dẫn.
+
+Khác MAP_STYLE (Mê Riu / ref1) ở chỗ:
+- Ít dùng vòng bán kính nét đứt + thẻ "~X km – Y phút". NQS ưu tiên vẽ ĐƯỜNG THẬT
+  (metro, vành đai, quốc lộ) và TÔ VÙNG hành chính / lô đất.
+- Tuyến có glow neon, thường nét liền; nét đứt dành cho quy hoạch / tuyến chưa có.
+- Pin thường là giọt nước TRẮNG 2D (hoặc badge thương hiệu), không phải pin đỏ 3D bóng.
+- Title lớn 2 dòng trắng + vàng/cam, chữ đậm all-caps, đặt nửa dưới khung, không
+  header trượt góc trên kiểu "TIỆN ÍCH XUNG QUANH".
+- Camera zoom in/out mạnh hơn (thường từ vùng/tỉnh/thành xuống lô), luôn north-up,
+  gần như không xoay, hầu như không nghiêng 3D (trừ bản đồ địa hình kiểu v5 Nhật Bản).
+- Có thẻ ảnh / bài báo / logo dự án nổi trên bản đồ.
+
+================================================================
+2. NỀN BẢN ĐỒ
+================================================================
+A) Phong cách chính 2025–2026 (v1–v7, dùng cho BĐS anh Minh):
+- Ảnh vệ tinh 2D nhìn thẳng (Google / Esri World Imagery / tương đương).
+- Làm tối rõ: midtone trung bình khoảng 55–85/255 (so với ảnh gốc ~110–140),
+  tức nhân ~0.55–0.72. Các cảnh "neon metro" (v4, v6) tối hơn, mean ~45–60.
+- Desaturate nhẹ, tăng tương phản vừa, vignette đen (góc còn ~0.35–0.50).
+- Ẩn nhãn nền của Google/OSM. Có thể để attribution nhỏ đáy khung
+  (v8 ghi "© OpenStreetMap contributors © CARTO").
+- Không grade màu footage người thật; chỉ xử lý lớp bản đồ.
+
+B) Phong cách cũ 2023 (v8):
+- Nền vector tối CARTO Dark Matter: nền ~#141414–#1A1A1A, đường xám rất mảnh.
+- Viền ranh giới tỉnh/thành trắng phát sáng (core ~5.5 px, glow ngoài).
+
+C) Biến thể:
+- Ảnh vệ tinh làm tối + overlay nâu cam cho vùng "đang nói tới" (v7 Hà Nội, v1 Tây Ninh).
+- Bản đồ giấy cổ / cadastre, phủ vòng quy hoạch (v7 24–45s).
+- Địa hình 3D phù điêu, trời xanh nhạt, tuyến trắng/vàng (v5 Nhật Bản) — dùng hạn chế.
+- "Shape cắt ảnh": polygon thành phố được clip ảnh flycam/đêm, viền vàng (v3 TP.HCM).
+
+Recipe Python:
+  bg = (satellite.astype(np.float32) * 0.62)
+  vig = 1 - 0.55 * (((xx-W/2)/(W*0.62))**2 + ((yy-H/2)/(H*0.60))**2)
+  bg = np.clip(bg * np.clip(vig, 0.38, 1)[...,None], 0, 255).astype(np.uint8)
+  # tuỳ cảnh neon: *0.55 thay vì 0.62
+
+================================================================
+3. CAMERA
+================================================================
+- 9:16, 1080x1920, north-up, 2D (không yaw, hầu như không tilt).
+- Chuyển động chính: zoom out mở rộng ngữ cảnh, hoặc zoom in vào lô / tuyến.
+  Đo trên 5 fps (ORB/optical flow, nửa độ phân giải):
+    v1 mở đầu: zoom-out ~4.0× trong ~10 s (scale 1.00→0.24), rate đỉnh 15–30%/s rồi ease.
+    v1 tuyến đỏ: zoom-in ~1.9× trong ~6 s (10–17%/s) + pan theo tuyến.
+    v3 mở shape: zoom-in ~2.0× trong ~12 s.
+    v4 mạng metro: zoom-in ~3.0× trong ~15 s, rate 6–20%/s, ease-in-out.
+- Tốc độ zoom đang chạy điển hình 8–20%/s; vào/ra có ease (smoothstep / cubic).
+- Pan đi kèm để giữ đối tượng (lô, ga, tuyến) gần 1/3–1/2 khung, không để tuyến
+  chạy sát mép TikTok UI (đáy ~180 px, phải ~80 px là vùng nguy hiểm).
+- Một shot bản đồ thường 5–20 s, camera chạy xong thì HOLD 1–2 s rồi mới cắt.
+  Không cắt khi tuyến còn đang vẽ dở (đúng luật "xong cảnh mới chuyển" của anh Minh).
+- Easing: ease-in-out (smoothstep k*k*(3-2*k)) cho zoom/pan;
+  ease-out cubic cho stroke reveal; ease-out-back (overshoot nhẹ) cho pop pin/nhãn.
+
+Recipe:
+  def Wcam(t, t0=0.3, t1=5.5, w0=1800, w1=9000):
+      k = ease_io((t-t0)/(t1-t0))
+      return w0 * (w1/w0)**k   # hoặc lerp nếu muốn tuyến tính theo mét
+
+================================================================
+4. MÀU (hex lấy từ pixel core, khung 1080x1920)
+================================================================
+Tuyến / viền (màu "neon" bão hòa, không pastel):
+  Đỏ chủ đạo (hành lang, metro chính)   #E00004  #D7010F  #E1060A
+  Vàng neon (cao tốc, tuyến mới)        #EFFD1D  #F1FC1A
+  Vàng-cam typography / quốc lộ         #F6B80E  #EEA750  #EBA653  #F0C21A
+  Xanh lá neon (vành đai, tuyến phụ)    #38FB19  #32FB10
+  Cyan / ngọc (metro, đường sắt đô thị) #3EFAE3  #71FAE2  #51C0C6  #38C5D1
+  Hồng / magenta (vành đai, metro)      #C7008A  #E22E91  #CC00D7  #EB61F3
+  Xanh dương (metro)                    #484AF2  #2002BE
+  Trắng (ranh giới, nhãn, tuyến phụ)    #FCFCFC  #FDFEFC
+
+Tô vùng (lớp phủ bán trong suốt, không phải màu đặc):
+  Teal / lục bảo (quận, khu)            #286955  #1B6B55   opacity ước lượng 40–55%
+  Đỏ thẫm (khu đối trọng / nội đô)      #661F1C  #773833   opacity 40–50%
+  Cam-nâu (vùng đang nói tới)           #98590E  trên vệ tinh, blend multiply/overlay
+  Mix đề xuất: lay.fill(color+(110,), ) rồi alpha_composite; hoặc cv2.addWeighted.
+
+Nền title / thẻ:
+  Thẻ logo trắng                        #FFFFFF, bo góc ~12–20 px, đôi khi có ảnh render clip trong polygon
+  Thẻ badge thương hiệu (vd 688)        nâu đỏ #6B2B28 / #5C2A27
+  Chữ title                             trắng #FFFFFF + vàng #EBA653 / #F0B429
+  Số liệu nhấn                          đỏ #E10004 (vd "112KM")
+  Nền studio / cắt người dẫn            đen hoặc nền thật; caption trắng viền đen + vạch cam dọc trái.
+
+Với anh Minh: giữ palette trầm đã duyệt (#14181F, #D9A93B, #C0643F, #6B7F55, #F2EBDD)
+khi làm chart; RIÊNG lớp bản đồ NQS thì tuyến được phép neon (đỏ/vàng/cyan) vì đó là
+ngôn ngữ kênh, miễn là không sặc sỡ loè trên cả khung (nền phải đủ tối).
+
+================================================================
+5. TUYẾN / LINE / BORDER
+================================================================
+Kiểu nét:
+- Mặc định: nét LIỀN, đầu tròn, joint bo, có GLOW cùng hue.
+- Nét ĐỨT: tuyến quy hoạch / chưa xây (v3 Bangkok đỏ đứt). Dash ~20–30 px, gap tương đương,
+  độ dày ~6 px.
+- Viền hành chính: trắng (hoặc màu vùng), khép kín, hơi phát sáng, dày hơn tuyến phụ.
+- Không dùng "chấm chạy" (marching ants). Không bắt buộc mũi tên ở đầu tuyến;
+  hướng chủ yếu do nhãn + pointer. Đôi khi có mũi tên nhỏ trên nhãn, không phải arrowhead
+  kiểu chỉ đường Google.
+
+Độ dày core (1080x1920), đo median qua distance transform, đã loại glow:
+  Tuyến thường (metro, quốc lộ)     6–10 px   (điển hình 7–8)
+  Tuyến nhấn (hành lang đỏ/vàng)    9–12 px
+  Vành đai / tuyến "hero"           12–16 px  (v8 magenta ~14, v2 biên lô ~12–14)
+  Tuyến cực nhấn (v8 cam)           ~28–32 px (dùng sparingly)
+  Viền hành chính trắng             5–8 px + glow
+  Nét đứt quy hoạch                 ~6 px
+
+Glow:
+- Vẽ nét rộng hơn 2.0–2.5×, alpha ~70–110, GaussianBlur 8–16 px, cùng màu (hoặc hơi nhạt).
+- Cảnh neon (v3 144s, v4 40s): có thể thêm 1 nét trong sáng hơn (gần trắng) 2–3 px
+  để tạo cảm giác "thanh sáng".
+
+Vẽ dần (stroke reveal):
+- Đo thời gian 15%→85% diện tích màu:
+  Đoạn ngắn / vòng compact     1.5–3.0 s   (v7 vòng xanh ~1.8 s; v1 vàng VD3 ~2.8 s)
+  Tuyến dài trong thành        5–7 s       (v1 đỏ Mizuki ~6.0 s; v3 cyan ~6.6 s)
+  Vành đai / tuyến lễ          6–8 s       (v8 cam, v8 magenta, v7 sử ~5.8–8 s)
+  Mạng nhiều tuyến             so le, mỗi tuyến 3–8 s, tổng 8–15 s (v4 metro, v1 180s)
+- Easing ease-out (nhanh lúc đầu, chậm khi chạm đích).
+- Đồng bộ lời: bắt đầu vẽ khi người dẫn nói tới tuyến đó; giữ 0.8–1.5 s sau khi vẽ xong
+  rồi mới pop nhãn đích hoặc cắt cảnh.
+- Nhiều tuyến: KHÔNG vẽ đồng loạt. Stagger 0.6–1.5 s / tuyến, màu khác nhau.
+
+Recipe polyline_partial (như meriu map.py) + dashed():
+  k = ease_out((t - t0) / dur)          # dur = 2.8 .. 7.0
+  pts = polyline_partial(screen_pts, k)
+  # glow
+  g = Image.new("RGBA",(W,H),(0,0,0,0))
+  ImageDraw.Draw(g).line(pts, fill=col+(90,), width=int(core*2.3), joint="curve")
+  lay.alpha_composite(g.filter(ImageFilter.GaussianBlur(10)))
+  # core
+  d.line(pts, fill=col+(255,), width=core, joint="curve")
+  # optional inner highlight
+  d.line(pts, fill=(255,255,255,160), width=max(2, core//4), joint="curve")
+
+================================================================
+6. PIN, NHÃN, CALLOUT, ICON
+================================================================
+Pin:
+- Giọt nước 2D trắng, chấm xám/đen ở giữa, bóng đổ mềm dưới chân.
+  Kích thước ổn định theo màn hình (không scale theo zoom): ~42–48 px rộng, 55–66 px cao.
+- Biến thể: pin vàng gold (dự án / Starlake); pin màu theo tuyến.
+- Badge thương hiệu (logo 688, Imperia, Mizuki): hình vuông/chữ nhật bo góc ~160–400 px
+  cạnh, đặt GẦN lô, có chân pin nhỏ hoặc đường trắng mảnh nối xuống điểm.
+- Logo card Mizuki (v1 58s): hộp trắng lớn ~390–520 × 150–240, logo giữa, pin trắng
+  dưới/cạnh card.
+- Site Imperia (v3 250s): card trắng logo + ảnh phối cảnh clip đúng thửa + thanh đen
+  "QUỸ ĐẤT 5 ha" (số vàng).
+
+Nhãn (callout):
+- Hộp bo góc trắng, chữ đen (hoặc hộp màu theo tuyến, chữ trắng):
+  đỏ "METRO 5", vàng "QUỐC LỘ 50", navy "TUYẾN METRO SỐ 4", lime "TUYẾN METRO SỐ 5".
+- Chiều cao hộp ~50–67 px; padding ngang ~16–22 px; bo góc ~8–12 px.
+- Có TAM GIÁC pointer (đuôi) chỉ đúng điểm / đoạn tuyến. Đây là đặc trưng NQS.
+- Nhãn dọc theo đường: chữ all-caps, cùng màu tuyến hoặc trắng, đặt dọc/chéo theo
+  polyline ("QUỐC LỘ 13", "VÕ CHÍ CÔNG VÀNH ĐAI 2", "SÔNG RẠCH CHIẾC"),
+  size ~28–40 px, có stroke/shadow tối để nổi trên vệ tinh.
+- Font nhãn: sans geometric đậm (gần Be Vietnam Pro Black / ExtraBold; kênh gốc
+  chưa xác định chính xác font). Với anh Minh: Phudu Black cho title, Be Vietnam Pro
+  Black/Bold cho nhãn nhỏ (đủ tiếng Việt).
+- Size title chính: dòng phụ 72–90 px (cap height ~80–90); dòng số/date 120–170 px
+  (v1 "1/10/2026" h~176 px; v3 "CHỤC TRIỆU DÂN" h~122; v7 "TÂM ĐIỂM…" h~86).
+- Title thường 2 dòng, trắng rồi vàng/cam, canh giữa nửa dưới, tracking hơi chặt,
+  bóng mềm, ít hoặc không stroke.
+- Legend góc dưới: chấm màu + tên tuyến, nền xám trong suốt / trắng mờ, chữ 22–26 px
+  (v1 22s, v8 34s).
+
+Icon:
+- Icon giao thông phẳng (tàu, metro) vàng hoặc cyan, ~70–90 px, đặt trên pin.
+- Khi tuyến đi qua ga: vòng ripple đồng tâm (2–3 vòng, stroke mảnh cùng màu, pulse
+  0.8–1.2 s / vòng) — v3 144s "GA PHÚ HỮU".
+- Icon người / "QUY MÔ HÀNG CHỤC TRIỆU DÂN": vòng tròn vàng + pictogram (v3, v5).
+
+Pop animation:
+- Pin/nhãn/card: scale 0→1 trong 0.30–0.40 s, ease-out-back (overshoot ~1.1–1.2).
+- Xuất hiện KHI nét vẽ tới điểm đó, hoặc ngay sau khi nét xong 0.1–0.3 s.
+- Thẻ bài báo / ảnh inset (v2 28s): trượt hoặc fade+scale từ dưới, chiếm 1/2 dưới khung,
+  bo góc nhẹ, nằm trên bản đồ đã tô vùng.
+- Nhãn và pin GIỮ kích thước màn hình khi camera zoom (tính lại toạ độ mỗi frame
+  từ lat/lon, không scale theo mét).
+
+================================================================
+7. TÔ VÙNG / HIGHLIGHT
+================================================================
+- Polygon hành chính hoặc lô đất: fill màu bán trong suốt + viền đậm hơn cùng họ màu
+  (v1 teal vs đỏ; v2 Apgujeong cam; v4 nội đô đỏ; v7 Hà Nội cam).
+- Fade-in fill 0.4–1.0 s (hoặc xuất hiện cùng lúc viền được stroke-reveal).
+- "Photo-in-shape": clip ảnh thành phố vào polygon, viền vàng 6–10 px, nhãn dọc "TP.HCM"
+  (v3 8–25s). Rất bắt hook, phù hợp mở video BĐS.
+- Vòng TOD / bán kính (v4 50–65s): vài vòng đồng tâm hồng/teal fill nhẹ + pin — dùng
+  khi nói "bán kính phục vụ ga", không phải motif chính của NQS.
+- Không tô bịa hình lô. Chỉ polygon đo được (ranh giới hành chính, thửa, đệm ga).
+
+================================================================
+8. CHỮ SỐ / TEXT ANIMATION
+================================================================
+- Số lớn (8 triệu dân, 2000+/km², 112KM, 186,6 ha, 5 ha, 1/10/2026): xuất hiện
+  fade hoặc scale-up 0.3–0.5 s, hold. Ít dùng count-up từng đơn vị (không thấy
+  counter chạy rõ ràng trên các clip đã đo).
+- Title overlay trên bản đồ, không phải lower-third khi đang ở shot bản đồ.
+- Khi cắt sang người dẫn: lower-third chữ trắng đậm, viền/shadow đen, 2 dòng,
+  vạch dọc cam/vàng bên trái (v1 112s). Một số video studio dùng hộp đen + vạch cam.
+
+================================================================
+9. CHUYỂN CẢNH, LAYERING, NGƯỜI DẪN, ÂM THANH
+================================================================
+- Cắt hard map ↔ flycam/B-roll ↔ talking head. Ít cross-dissolve.
+- Người dẫn KHÔNG chồng PiP lên bản đồ (trong 8 video đã xem). Map là full-frame;
+  host là shot riêng, nền đen/studio hoặc sofa.
+- Lớp trên map (z-order): vệ tinh tối → fill vùng → tuyến glow+core → pin/icon
+  → nhãn pointer → card/logo/ảnh inset → title lớn → attribution.
+- Đồng bộ thoại: nói "vành đai 3" thì vẽ vành đai 3; nói tên dự án thì pop card;
+  nói ngày thông xe thì title ngày xuất hiện.
+- Nhạc nền nhẹ dưới giọng. SFX: không tách được chắc chắn từng tiếng (whoosh/pop
+  có thể có nhưng rất nhỏ). Với anh Minh: giữ nhạc thấp, SFX Myinstants rất tiết chế
+  (1 swoosh khi tuyến bắt đầu, 1 pop khi nhãn bung), không dày như bản cũ.
+
+================================================================
+10. CÔNG THỨC DỰNG TRÊN PIPELINE CỦA MÌNH
+================================================================
+Giống script map Mê Riu đã học (stroke reveal trên polyline, crop-zoom vệ tinh):
+  1) Ảnh ghép vệ tinh Esri (m16/m17_10842.jpg) + mercator lat/lon → pixel.
+  2) Mỗi frame: crop theo Wcam(t) (mét ngang), pan OFF(t), làm tối + vignette.
+  3) Đổi toạ độ thật (OSM/OSRM) sang màn hình, polyline_partial + glow line.
+  4) Pin/nhãn là layer 2D, size cố định theo px màn hình, paste_c với scale pop.
+  5) Title Phudu Black, nhãn Be Vietnam Pro Black.
+  6) Xuất PNG/JPEG frame → ffmpeg -framerate 30 -i fr_%04d.jpg -c:v libx264
+     -pix_fmt yuv420p -crf 17.
+
+Khác map.py hiện tại:
+  - Pin trắng 2D, không pin đỏ 3D.
+  - Line có inner highlight + glow mạnh hơn (neon).
+  - Nhãn dạng viên thuốc + tam giác pointer, không chỉ card trắng chữ đen 2 dòng km.
+  - Title 2 dòng trắng/vàng đáy khung thay header thanh đỏ góc trên.
+  - Stagger nhiều tuyến màu; hold 1 nhịp trước khi cắt.
+  - Có thể thêm photo-in-shape và thẻ bài/logo.
+
+Không bịa số liệu, tên chỗ, hình lô. Mask SĐT / STK nếu có. Không xoá file nguồn.
+
+================================================================
+11. VIỆC CHƯA XÁC ĐỊNH
+================================================================
+- Font chính xác của kênh (trông giống Montserrat / Gilroy / Be Vietnam; chưa có file).
+- Plugin gốc (khả năng After Effects + GEOlayers hoặc tương đương; v8 lộ CARTO).
+- Blend mode và opacity tô vùng (ước lượng 40–55%, chưa tách lớp gốc).
+- Góc tilt 3D chính xác ở các shot địa hình (v5); hầu hết shot BĐS là 2D.
+- SFX cụ thể (không isolate được chắc từ bản nén TikTok).
+- Watermark Google có bị che chủ đích hay dùng tile không nhãn.
+- Một số tuyến metro/quy hoạch trên clip là đồ họa minh hoạ — khi dựng cho anh Minh
+  chỉ vẽ tuyến/ngày/số đã có nguồn.

@@ -1,0 +1,18 @@
+MAP / LINE / ANIMATION STYLE cho video BĐS của anh Minh (học từ ref1.mp4, 11/11/2026)
+ref1.mp4: đoạn bản đồ 0:04-0:13 (9s). ref2.mp4: không có bản đồ động (bản đồ in trên biển + flycam/timelapse).
+
+- 9:16, cắt thẳng vào/ra bản đồ, đoạn bản đồ ~9s.
+- Nền: ảnh vệ tinh 2D nhìn thẳng từ trên (Google/Maxar hoặc Esri/Mapbox satellite), làm tối nhẹ + vignette đen viền; ẩn bớt nhãn đường.
+- Camera: zoom-out chậm đều, luôn giữ tâm ở lô đất, không xoay/nghiêng; từ cận lô ra bán kính ~1,5 km.
+- Lô đất: polygon xanh cyan bán trong suốt + viền cyan đậm đúng hình lô.
+- Ghim: ghim giọt nước đỏ 3D rơi/pop vào lô, scale 0->100% nảy đàn hồi.
+- Đường quy hoạch/trục chính: nét đứt vàng dày, bóng đổ tối, vẽ dần (stroke reveal).
+- Đường tới tiện ích: nét liền cyan vẽ dần từ ghim tới tiện ích, không chấm chạy, không mũi tên.
+- Vòng bán kính: vòng tròn nét đứt trắng mảnh nở ra từ ghim + nhãn "BÁN KÍNH 1 KM".
+- Tiện ích: icon tròn trắng có biểu tượng màu (cây xanh = công viên, đỏ = trường), pop khi đường vẽ tới; thẻ chữ bo góc trắng chữ đen: tên + dòng nhỏ "~680 m - 2 phút"; nối bằng đường trắng mảnh có chấm.
+- Nhãn chính cạnh ghim: hộp đen viền trắng (vd "3 CĂN NHÀ - 41-45 m2"). Header trượt vào góc trên: "TIỆN ÍCH XUNG QUANH" khối đen/đỏ.
+- Font sans đậm (Montserrat-like); với anh Minh có thể dùng Phudu/Be Vietnam cho đồng bộ.
+- Đồng bộ theo lời thoại: nói tới đường nào thì vẽ đường đó, nói bán kính thì vòng nở, nói trường/chợ thì từng tiện ích pop lần lượt. Ref không dùng SFX nhiều; có thể thêm pop/swoosh nhẹ (Myinstants) theo luật của anh Minh.
+- Ghim/nhãn giữ kích thước màn hình (không scale theo zoom), vị trí tính lại mỗi frame theo crop.
+- Số liệu khoảng cách/thời gian phải đo thật (OSRM/OSM routing), không bịa.
+- Gốc thường làm bằng After Effects + GEOlayers. Trên box: tải tile vệ tinh lớn (Esri World Imagery / Mapbox), chiếu lat/lon->pixel, vẽ lớp bằng Pillow, dựng từng frame Python (crop zoom-out + mask vẽ dần), ghép ffmpeg.
